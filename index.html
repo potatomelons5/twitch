@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitch Player</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0e0e10;
+      color: white;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+    #controls {
+      padding: 10px;
+      background-color: #18181b;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    input {
+      padding: 6px 10px;
+      border-radius: 4px;
+      border: 1px solid #333;
+      background-color: #0e0e10;
+      color: white;
+    }
+    button {
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: none;
+      background-color: #9147ff;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #772ce8;
+    }
+    #twitch-embed {
+      flex: 1;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="controls">
+    <input type="text" id="channel-input" placeholder="Enter channel name..." value="monstercat">
+    <button onclick="loadChannel()">Load Stream</button>
+  </div>
+
+  <div id="twitch-embed"></div>
+
+  <script src="https://twitch.tv"></script>
+  <script type="text/javascript">
+    let embed;
+
+    function loadChannel() {
+      const channelName = document.getElementById("channel-input").value.trim();
+      if (!channelName) return;
+
+      // Clear previous player if one exists
+      document.getElementById("twitch-embed").innerHTML = "";
+
+      embed = new Twitch.Embed("twitch-embed", {
+        width: "100%",
+        height: "100%",
+        channel: channelName,
+        parent: ["potatomelons5.github.io"]
+      });
+    }
+
+    // Load default channel on page open
+    window.onload = loadChannel;
+  </script>
+
+</body>
+</html>
